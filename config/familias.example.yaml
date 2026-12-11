@@ -1,0 +1,14 @@
+# Exemplo de configuracao local (copiar para config/familias.yaml — gitignored)
+# NUNCA commitar dados reais da familia neste repositorio.
+
+familias:
+  exemplo-silva:
+    nome: "Familia Silva"
+    vault_dir: "30_AREAS/FAMILIA/SILVA/GENEALOGIA"
+    drive_dir: "Genealogia-Acervo/SILVA"
+    sobrenomes_variacoes:
+      - Silva
+      - Sylva
+    paises_origem:
+      - Brasil
+      - Portugal

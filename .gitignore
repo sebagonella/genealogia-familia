@@ -1,0 +1,62 @@
+# Python & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Local ephemeral processing & Drive staging (NEVER commit)
+.work/
+drive-staging/
+fontes/
+processamento-*/
+
+# Local family configuration with real names / external URLs
+config/familias.yaml
+CLAUDE.local.md
+.claude/CLAUDE.local.md
+.claude/CLAUDE.md
+.env
+.env.*
+!.env.example
+
+# Personal data, genealogy exports & heavy binaries (strictly outside Git)
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+*.ged
+*.gedcom
+*.gramps
+*.gpkg
+*.zip
+*.tar.gz
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+*.kmz
+*.db
+*.sqlite
+*.sqlite3
+*.canvas
+*.bak
+*.ini
+
+# Allow tiny synthetic test assets if explicitly added under tests/fixtures/
+!tests/fixtures/**
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp

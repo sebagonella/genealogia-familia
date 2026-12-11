@@ -1,0 +1,13 @@
+name: sian_obito_df_1940s
+description: "Taloes de Registro Civil de Obitos (SIAN / Arquivo Nacional, decada de 1940)"
+render_dpi: 125
+crop_box: [0.03, 0.08, 0.97, 0.97]
+strip_box: [0.05, 0.20, 0.97, 0.65]
+sheet_cols: 2
+sheet_rows: 2
+sheet_cell_width: 960
+strip_per_sheet: 12
+strip_cell_width: 900
+jpeg_quality: 85
+checkpoint_ratios: [0.02, 0.25, 0.50, 0.75, 0.99]
+min_first_page: 4

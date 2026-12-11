@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "genealogia-familia"
+version = "0.1.0"
+description = "Ferramenta multi-familia para pesquisa genealogica, ingestao documental economica e integracao com Obsidian."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=11.0.0",
+    "pymupdf>=1.25.0",
+    "pyyaml>=6.0.2",
+    "rapidfuzz>=3.10.0",
+    "typer>=0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "types-pyyaml>=6.0.12",
+]
+
+[project.scripts]
+genealogia = "genealogia_familia.cli:app"
+gen = "genealogia_familia.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/genealogia_familia"]
+include = ["src/genealogia_familia/ingest/presets/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["fitz", "fitz.*", "pymupdf", "pymupdf.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

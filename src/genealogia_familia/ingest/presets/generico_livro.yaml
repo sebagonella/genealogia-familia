@@ -1,0 +1,13 @@
+name: generico_livro
+description: "Preset generico para livros cartoriais ou paroquiais digitalizados"
+render_dpi: 130
+crop_box: [0.02, 0.03, 0.98, 0.98]
+strip_box: [0.04, 0.15, 0.96, 0.75]
+sheet_cols: 2
+sheet_rows: 2
+sheet_cell_width: 960
+strip_per_sheet: 10
+strip_cell_width: 900
+jpeg_quality: 85
+checkpoint_ratios: [0.01, 0.25, 0.50, 0.75, 0.99]
+min_first_page: 1

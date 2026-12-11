@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+bash "${REPO_ROOT}/scripts/check-pii.sh" --commits
+
+if command -v uv >/dev/null 2>&1; then
+  (cd "${REPO_ROOT}" && uv run pytest -q)
+fi
