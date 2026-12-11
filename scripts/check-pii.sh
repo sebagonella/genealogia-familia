@@ -206,7 +206,7 @@ def _audit_worktree(*, staged_only: bool) -> None:
             _scan_text_line(f"{rel}:{idx}", rel, line)
 
 
-def _audit_git_user_email() -> None:
+def _audit_git_user_email(*, require_configured: bool = True) -> None:
     proc = subprocess.run(
         ["git", "config", "user.email"],
         cwd=repo_root,
@@ -216,7 +216,8 @@ def _audit_git_user_email() -> None:
     )
     email = proc.stdout.strip()
     if proc.returncode != 0 or not email:
-        errors.append("[GIT_EMAIL] git config user.email nao configurado neste repositorio.")
+        if require_configured:
+            errors.append("[GIT_EMAIL] git config user.email nao configurado neste repositorio.")
     elif PERSONAL_EMAIL_RE.search(email):
         errors.append(
             f"[GIT_EMAIL] E-mail pessoal bloqueado em git config user.email ({email}). "
@@ -295,15 +296,20 @@ def _audit_commits() -> None:
             _scan_text_line(f"commit:{cur_commit}:{cur_file}", cur_file, raw_line[1:])
 
 
+is_ci = (
+    os.environ.get("CI", "").strip().lower() in {"1", "true", "yes"}
+    or os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+)
+
 if mode == "worktree":
     _audit_worktree(staged_only=False)
 elif mode == "staged":
-    _audit_git_user_email()
+    _audit_git_user_email(require_configured=True)
     _audit_worktree(staged_only=True)
 elif mode == "commits":
     _audit_commits()
 elif mode == "all":
-    _audit_git_user_email()
+    _audit_git_user_email(require_configured=not is_ci)
     _audit_worktree(staged_only=False)
     _audit_commits()
 

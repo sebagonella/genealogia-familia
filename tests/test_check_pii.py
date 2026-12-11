@@ -1,5 +1,6 @@
 """Testes da auditoria automatica de PII, hooks e gerador de denylist (100% sintetico)."""
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -202,3 +203,59 @@ def test_sync_pii_denylist_builds_without_leaking_names_on_stdout(tmp_path: Path
     assert "valenteficticio" in generated
     assert "rarosobrenome" in generated
     assert "joao" not in generated.splitlines()
+
+
+def test_check_pii_all_allows_unset_user_email_in_ci_only(tmp_path: Path) -> None:
+    safe_email = "123456+tester" + "@" + "users.noreply.github.com"
+    repo = _init_mini_repo(tmp_path, safe_email)
+    (repo / "scripts").mkdir()
+    (repo / "scripts" / "check-pii.sh").write_text(
+        CHECK_PII.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    assert _git(repo, "add", "scripts/check-pii.sh").returncode == 0
+    assert _git(repo, "commit", "-m", "chore: base").returncode == 0
+    assert _git(repo, "config", "--unset", "user.email").returncode == 0
+
+    base_env = os.environ.copy()
+    base_env.pop("CI", None)
+    base_env.pop("GITHUB_ACTIONS", None)
+    base_env["GIT_CONFIG_GLOBAL"] = "/dev/null"
+    base_env["GIT_CONFIG_SYSTEM"] = "/dev/null"
+
+    # Sem CI definido, user.email ausente deve falhar em --all
+    res_local = subprocess.run(
+        ["bash", str(repo / "scripts" / "check-pii.sh"), "--all"],
+        cwd=repo,
+        env=base_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res_local.returncode != 0
+    assert "GIT_EMAIL" in res_local.stderr
+
+    # Em CI=true, user.email ausente e permitido (commits ja sao auditados por _audit_commits)
+    ci_env = dict(base_env, CI="true")
+    res_ci = subprocess.run(
+        ["bash", str(repo / "scripts" / "check-pii.sh"), "--all"],
+        cwd=repo,
+        env=ci_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res_ci.returncode == 0, res_ci.stderr
+
+    # Mesmo em CI=true, se user.email estiver configurado com e-mail pessoal, deve falhar
+    bad_email = "usu" + "ario@" + "gma" + "il.com"
+    assert _git(repo, "config", "user.email", bad_email).returncode == 0
+    res_ci_bad = subprocess.run(
+        ["bash", str(repo / "scripts" / "check-pii.sh"), "--all"],
+        cwd=repo,
+        env=ci_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res_ci_bad.returncode != 0
+    assert "GIT_EMAIL" in res_ci_bad.stderr

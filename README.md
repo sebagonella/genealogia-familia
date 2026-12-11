@@ -2,7 +2,7 @@
 
 Motor multi-familia em Python e conjunto de templates, views DataviewJS e skills para pesquisa genealogica integrada ao **Obsidian** (YAML-first + **Charted Roots** + Canvas + DataviewJS + Bases), **Claude Code** e **Antigravity (`agy`)**.
 
-> **Politica de privacidade:** este repositorio contem exclusivamente codigo, templates, presets, skills e testes sinteticos. Dados pessoais, notas de familiares, certidoes, imagens e arquivos GEDCOM vivem exclusivamente no **Vault Obsidian** local (leves `<= 5 MB`) e em **armazenamento externo privado** (ex.: Google Drive, OneDrive, NAS).
+> **Politica de privacidade:** este repositorio contem exclusivamente codigo, templates, presets, skills e testes sinteticos. Dados pessoais, notas de familiares, certidoes, imagens e arquivos GEDCOM vivem exclusivamente no **Vault Obsidian** local (evidencias leves de falecidos — teto de `5 MB` no Obsidian Sync, recomendavel `<= 2 MiB` em `ANEXOS/`) e em **armazenamento externo privado** (livros completos, scans > 5 MB e documentos recentes/financeiros de pessoas vivas).
 
 ## Setup rapido
 
@@ -24,8 +24,8 @@ uv run pytest
 | `init-familia <slug> --nome "..."` | Cria estrutura inicial em `30_AREAS/FAMILIA/<SLUG>/GENEALOGIA/` (MOC, `_VISAO`, timelines, Base) |
 | `ingest <arquivo>` | Pipeline economico em cascata: Nivel 0 (texto/fuzzy + cache SHA-256), Nivel 1 (OCR impressos), Nivel 2 (checkpoints e pranchas/tiras para manuscritos) |
 | `import-gedcom <arquivo.ged> -f <slug>` | Reconcilia MyHeritage/FamilySearch contra o vault (`--dry-run` default; protege dados `comprovado`) |
-| `person merge <origem> <destino> -f <slug>` | Mescla pessoa duplicada mantendo parentescos, fontes e simetria (`--dry-run` default; `--archive`/`--delete`) |
-| `person remove <pessoa> -f <slug>` | Remove/arquiva pessoa e limpa vinculos (`--cascade-events` para eventos exclusivos) |
+| `person merge <origem> <destino> -f <slug>` | Mescla pessoa duplicada mantendo parentescos, fontes e simetria (`--dry-run` default; `--archive` move p/ `ARQUIVADOS/` com `status: arquivado` + `cr_type_arquivado`, ou `--delete`) |
+| `person remove <pessoa> -f <slug>` | Arquiva em `ARQUIVADOS/` (ou remove com `--delete`) pessoa e limpa vinculos (`--cascade-events` para eventos exclusivos) |
 | `event remove <evento> -f <slug>` | Desvincula `--pessoa` ou arquiva/remove evento (ou desativa `incluir_timeline` em fonte/noticia) |
 | `refresh -f <slug>` | Revalida grafo ativo, regenera `arvore-<slug>.canvas` e atualiza `estado` no MOC |
 | `validate [--familia <slug> \| --todas]` | Valida metadados do vault, links quebrados, simetria pai/mae/conjuge, ciclos e cronologia |
